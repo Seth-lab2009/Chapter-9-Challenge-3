@@ -1,51 +1,59 @@
 #include <iostream>
 #include <iomanip>
+
 using namespace std;
 
-// Function prototypes
-void getScores(double *, int);
-void sortScores(double *, int);
-double calcAverage(double *, int);
-void displayScores(double *, int, double);
+
+void getScores(double*, int);
+void sortScores(double*, int);
+double calcAverage(double*, int);
+void displayScores(double*, int, double);
 
 int main()
 {
     int numScores;
 
-    // Get number of test scores
+    
     cout << "How many test scores do you want to enter? ";
     cin >> numScores;
 
-    // Dynamically allocate array
-    double *scores = new double[numScores];
+    
+    while (numScores < 2)
+    {
+        cout << "Please enter at least 2 scores: ";
+        cin >> numScores;
+    }
 
-    // Get scores from user
+    
+    double* scores = new double[numScores];
+
+    
     getScores(scores, numScores);
 
-    // Sort scores in ascending order
+
     sortScores(scores, numScores);
 
-    // Calculate average without the lowest score
+    
     double average = calcAverage(scores, numScores);
 
-    // Display sorted scores and average
+    
     displayScores(scores, numScores, average);
 
-    // Free memory
+    
     delete[] scores;
 
     return 0;
 }
 
-// Function to get test scores
-void getScores(double *scores, int size)
+
+void getScores(double* scores, int size)
 {
     for (int i = 0; i < size; i++)
     {
         cout << "Enter score #" << (i + 1) << ": ";
         cin >> *(scores + i);
 
-        // Validate input
+        
         while (*(scores + i) < 0)
         {
             cout << "Score cannot be negative. Re-enter: ";
@@ -54,8 +62,8 @@ void getScores(double *scores, int size)
     }
 }
 
-// Function to sort scores in ascending order
-void sortScores(double *scores, int size)
+
+void sortScores(double* scores, int size)
 {
     double temp;
 
@@ -73,12 +81,12 @@ void sortScores(double *scores, int size)
     }
 }
 
-// Function to calculate average excluding lowest score
-double calcAverage(double *scores, int size)
+
+double calcAverage(double* scores, int size)
 {
     double total = 0;
 
-    // Start at index 1 to skip lowest score
+    
     for (int i = 1; i < size; i++)
     {
         total += *(scores + i);
@@ -87,12 +95,13 @@ double calcAverage(double *scores, int size)
     return total / (size - 1);
 }
 
-// Function to display scores and average
-void displayScores(double *scores, int size, double average)
+
+void displayScores(double* scores, int size, double average)
 {
     cout << fixed << setprecision(2);
 
     cout << "\nSorted Test Scores:\n";
+
     for (int i = 0; i < size; i++)
     {
         cout << *(scores + i) << endl;
